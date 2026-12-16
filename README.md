@@ -11,6 +11,7 @@ Server administrators can define their own mobs with custom health, damage, spee
 - **Spawn Zones** — Cuboid zones in any world automatically spawn a weighted mix of custom mobs.
 - **Player-Aware Spawning** — Zones can require a nearby player and avoid spawning mobs too close to players.
 - **Zone Limits** — Each zone has its own maximum mob count, spawn interval and spawns per cycle.
+- **Natural Spawn Control** — Optionally block vanilla natural mob spawning per world with configurable spawn reasons and entity exceptions.
 - **Persistent Custom Mobs** — Spawned mobs do not despawn and keep their drops and stats after a restart.
 - **Live Reload** — Reload mobs and zones with `/cmobs reload`.
 - **Shared Infrastructure** — CMobs requires MCore for permissions and does not create its own database or download extra libraries.
@@ -39,6 +40,28 @@ Server administrators can define their own mobs with custom health, damage, spee
 | `/cmobs reload` | Reloads `config.yml` and restarts the spawn task. |
 
 ## Configuration
+
+Global settings:
+
+```yaml
+settings:
+  spawn-enabled: true
+  natural-spawn:
+    enabled: false
+    worlds: []
+    reasons:
+      - NATURAL
+      - RAID
+      - PATROL
+      - VILLAGE_INVASION
+    exceptions: []
+```
+
+- `spawn-enabled` — enables automatic spawning inside spawn zones.
+- `natural-spawn.enabled` — blocks natural (vanilla) mob spawning. Custom mobs spawned by CMobs are never blocked.
+- `natural-spawn.worlds` — worlds where natural spawning is blocked; an empty list blocks every world.
+- `natural-spawn.reasons` — creature spawn reasons treated as natural spawning (defaults to `NATURAL`, `RAID`, `PATROL` and `VILLAGE_INVASION`; chunk generation uses `NATURAL` on current Paper versions).
+- `natural-spawn.exceptions` — entity types that are never blocked, for example `[BAT, VILLAGER]`.
 
 Default mobs:
 

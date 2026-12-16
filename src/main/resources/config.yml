@@ -31,6 +31,27 @@ settings:
   # Enables automatic spawning inside spawn zones.
   spawn-enabled: true
 
+  # Blocks natural (vanilla) mob spawning so that only custom mobs from CMobs
+  # zones and mobs created by other plugins can appear. Custom CMobs mobs are
+  # never blocked, even if they are restored with a natural spawn reason.
+  natural-spawn:
+    # Enables the natural spawn blocker.
+    enabled: false
+    # Worlds where natural spawning is blocked. An empty list blocks every world.
+    worlds: []
+    # Creature spawn reasons that are treated as natural spawning.
+    # Common values: NATURAL, RAID, PATROL, VILLAGE_INVASION, SILVERFISH_BLOCK,
+    # TRAP, NETHER_PORTAL, BREEDING, SLIME_SPLIT. Chunk generation uses NATURAL
+    # on current Paper versions, so CHUNK_GEN is not needed.
+    reasons:
+      - NATURAL
+      - RAID
+      - PATROL
+      - VILLAGE_INVASION
+    # Entity types that are never blocked even when they spawn naturally,
+    # for example: [BAT, VILLAGER].
+    exceptions: []
+
 mobs:
   bandit:
     display-name: "&cBandit"

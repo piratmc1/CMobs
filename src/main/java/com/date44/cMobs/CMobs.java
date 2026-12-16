@@ -23,6 +23,7 @@ public final class CMobs extends JavaPlugin {
     private Messages messages;
     private MobFactory factory;
     private MobSpawner spawner;
+    private NaturalSpawnBlocker naturalSpawnBlocker;
     private boolean spawnEnabled = true;
 
     @Override
@@ -37,6 +38,7 @@ public final class CMobs extends JavaPlugin {
         mobKey = new NamespacedKey(this, "mob");
         zoneKey = new NamespacedKey(this, "zone");
         factory = new MobFactory(this);
+        naturalSpawnBlocker = new NaturalSpawnBlocker(this);
 
         saveDefaultConfig();
         reloadPlugin();
@@ -48,6 +50,7 @@ public final class CMobs extends JavaPlugin {
             pluginCommand.setTabCompleter(command);
         }
         Bukkit.getPluginManager().registerEvents(new MobListener(this), this);
+        Bukkit.getPluginManager().registerEvents(naturalSpawnBlocker, this);
 
         spawner = new MobSpawner(this);
         spawner.start();
@@ -71,6 +74,7 @@ public final class CMobs extends JavaPlugin {
         mobs = MobRegistry.load(getConfig(), getLogger());
         zones = ZoneRegistry.load(getConfig(), mobs, getLogger());
         spawnEnabled = getConfig().getBoolean("settings.spawn-enabled", true);
+        naturalSpawnBlocker.load(getConfig(), getLogger());
         if (spawner != null) {
             spawner.start();
         }
@@ -102,6 +106,10 @@ public final class CMobs extends JavaPlugin {
 
     public MobSpawner spawner() {
         return spawner;
+    }
+
+    public NaturalSpawnBlocker naturalSpawnBlocker() {
+        return naturalSpawnBlocker;
     }
 
     public boolean spawnEnabled() {
