@@ -1,0 +1,223 @@
+# CMobs configuration.
+#
+# CMobs spawns fully configurable custom mobs and keeps them inside
+# configurable spawn zones. The plugin does not create its own database and
+# does not store any extra player data: every custom mob is tagged through its
+# own persistent data container, so drops and zone limits keep working after a
+# server restart.
+#
+# Add, remove or edit mobs under "mobs". The key is the mob id used in
+# commands and spawn zones (case-insensitive). Each mob supports:
+#   display-name  - name shown above the mob, supports & color codes
+#   type          - Bukkit entity type (HUSK, SPIDER, WITCH, VINDICATOR, ...)
+#   health        - max health in health points (20 = 10 hearts)
+#   damage        - attack damage in health points (2 = 1 heart)
+#   speed         - movement speed attribute (0.23 is the vanilla zombie value)
+#   follow-range  - detection range in blocks
+#   experience    - experience dropped on death
+#   name-visible  - whether the display name is always visible
+#   drops         - items dropped on death, replaces the vanilla loot table
+#
+# Each entry under "drops" supports:
+#   material          - Bukkit item material
+#   min               - minimum amount
+#   max               - maximum amount (inclusive)
+#   chance            - optional drop chance from 0.0 to 1.0 (default 1.0)
+#   name              - optional custom item name, supports & color codes
+#   lore              - optional custom item lore lines, supports & color codes
+#   custom-model-data - optional custom model data value
+
+settings:
+  # Enables automatic spawning inside spawn zones.
+  spawn-enabled: true
+
+mobs:
+  bandit:
+    display-name: "&cBandit"
+    type: VINDICATOR
+    health: 25.0
+    damage: 4.0
+    speed: 0.38
+    follow-range: 14.0
+    experience: 15
+    name-visible: true
+    drops:
+      emerald:
+        material: EMERALD
+        min: 2
+        max: 4
+      bandit-flag:
+        material: WHITE_BANNER
+        min: 0
+        max: 1
+        name: "&cBandit Flag"
+        lore:
+          - "&7A torn flag carried by the bandits."
+    # Custom item drops are still in progress. When the item is ready, add a
+    # drop entry with a name, lore and optional custom-model-data, for example:
+    #   custom-item:
+    #     material: PAPER
+    #     min: 1
+    #     max: 1
+    #     chance: 0.25
+    #     name: "&6Bandit Token"
+    #     lore:
+    #       - "&7A rare bandit token."
+    #     custom-model-data: 1001
+
+  sand_zombie:
+    display-name: "&eSand Zombie"
+    type: HUSK
+    health: 35.0
+    damage: 4.0
+    speed: 0.3
+    follow-range: 14.0
+    experience: 25
+    name-visible: true
+    drops:
+      rotten-flesh:
+        material: ROTTEN_FLESH
+        min: 2
+        max: 5
+      stick:
+        material: STICK
+        min: 2
+        max: 3
+    # Custom item drops are still in progress:
+    #   custom-item:
+    #     material: PAPER
+    #     min: 1
+    #     max: 1
+    #     chance: 0.25
+    #     name: "&6Sand Relic"
+
+  spider:
+    display-name: "&8Spider"
+    type: SPIDER
+    health: 45.0
+    damage: 5.0
+    speed: 0.38
+    follow-range: 14.0
+    experience: 35
+    name-visible: true
+    drops:
+      string:
+        material: STRING
+        min: 1
+        max: 3
+      spider-eye:
+        material: SPIDER_EYE
+        min: 0
+        max: 1
+    # Custom item drops are still in progress:
+    #   custom-item:
+    #     material: PAPER
+    #     min: 1
+    #     max: 1
+    #     chance: 0.25
+    #     name: "&6Venom Sac"
+
+  witch:
+    display-name: "&5Witch"
+    type: WITCH
+    health: 60.0
+    damage: 11.0
+    speed: 0.22
+    follow-range: 14.0
+    experience: 40
+    name-visible: true
+    drops:
+      glowstone-dust:
+        material: GLOWSTONE_DUST
+        min: 1
+        max: 4
+      bottle:
+        material: GLASS_BOTTLE
+        min: 1
+        max: 1
+    # Custom item drops are still in progress:
+    #   custom-item:
+    #     material: PAPER
+    #     min: 1
+    #     max: 1
+    #     chance: 0.25
+    #     name: "&6Cursed Charm"
+
+# Spawn zones. Each zone is a cuboid in a single world and spawns a weighted
+# mix of custom mobs while at least one player is nearby.
+#
+# Each zone supports:
+#   enabled                - whether the zone spawns mobs
+#   world                  - world name
+#   corner1 / corner2      - opposite cuboid corners with x, y and z
+#   max-mobs               - maximum number of zone mobs alive at once
+#   spawn-interval-seconds - delay between spawn cycles
+#   spawn-per-cycle        - maximum mobs spawned per cycle
+#   require-player-nearby  - spawn only if a player is within this distance
+#                            of the zone (0 = no player required)
+#   min-player-distance    - do not spawn closer than this to a player
+#   mobs                   - mob id -> spawn weight
+#
+# The example zones below are disabled by default. Edit the coordinates and
+# set "enabled: true" to activate them.
+zones:
+  bandit_camp:
+    enabled: false
+    world: world
+    corner1:
+      x: 100
+      y: 60
+      z: 100
+    corner2:
+      x: 150
+      y: 90
+      z: 150
+    max-mobs: 8
+    spawn-interval-seconds: 30
+    spawn-per-cycle: 2
+    require-player-nearby: 32
+    min-player-distance: 8
+    mobs:
+      bandit: 3
+      sand_zombie: 1
+
+  desert_ruins:
+    enabled: false
+    world: world
+    corner1:
+      x: 200
+      y: 60
+      z: 200
+    corner2:
+      x: 250
+      y: 90
+      z: 250
+    max-mobs: 10
+    spawn-interval-seconds: 30
+    spawn-per-cycle: 2
+    require-player-nearby: 32
+    min-player-distance: 8
+    mobs:
+      sand_zombie: 3
+      spider: 2
+      witch: 1
+
+messages:
+  prefix: "&7>>>>> &r"
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cOnly players can use this command."
+  usage: "&7Usage: &f/cmobs <list|zones|spawn|kill|reload>"
+  unknown-mob: "&cUnknown mob: &f%mob%"
+  unknown-zone: "&cUnknown zone: &f%zone%"
+  unknown-world: "&cUnknown world: &f%world%"
+  invalid-coordinates: "&cCoordinates must be numbers."
+  mob-list-header: "&7Custom mobs:"
+  mob-list-entry: "&8- &f%mob% &7(%id%) &8| &7health: &f%health% &8| &7damage: &f%damage% &8| &7speed: &f%speed% &8| &7range: &f%range% &8| &7exp: &f%experience%"
+  mob-list-empty: "&7No custom mobs are defined."
+  zone-list-header: "&7Spawn zones:"
+  zone-list-entry: "&8- &f%zone% &7(%world%) &8| &7mobs: &f%mobs%&7/&f%max% &8| &7interval: &f%interval%&7s &8| &7enabled: &f%enabled%"
+  zone-list-empty: "&7No spawn zones are defined."
+  spawned: "&aMob &f%mob% &aspawned at &f%location%&a."
+  spawn-failed: "&cCould not spawn mob &f%mob%&c."
+  killed: "&aRemoved &f%amount% &acustom mob(s)."
+  reloaded: "&aConfiguration reloaded."

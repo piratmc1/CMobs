@@ -1,0 +1,21 @@
+name: CMobs
+version: '${version}'
+
+main: com.date44.cMobs.CMobs
+api-version: '26.3'
+load: POSTWORLD
+depend:
+  - MCore
+
+commands:
+  cmobs:
+    description: Manage custom mobs and spawn zones
+    usage: /cmobs <list|zones|spawn|kill|reload>
+
+permissions:
+  cmobs.use:
+    description: Allows listing custom mobs and spawn zones
+    default: true
+  cmobs.admin:
+    description: Allows spawning and removing mobs and reloading the configuration
+    default: op

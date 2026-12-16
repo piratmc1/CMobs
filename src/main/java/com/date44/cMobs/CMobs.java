@@ -1,0 +1,110 @@
+package com.date44.cMobs;
+
+import com.date44.mCore.MCore;
+import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/**
+ * CMobs spawns configurable custom mobs and keeps them inside configurable
+ * spawn zones. The plugin does not create its own database: custom mobs are
+ * tagged through their persistent data container and all statistics come from
+ * config.yml.
+ */
+public final class CMobs extends JavaPlugin {
+    public static final String PERMISSION_USE = "cmobs.use";
+    public static final String PERMISSION_ADMIN = "cmobs.admin";
+
+    private NamespacedKey mobKey;
+    private NamespacedKey zoneKey;
+    private MobRegistry mobs;
+    private ZoneRegistry zones;
+    private Messages messages;
+    private MobFactory factory;
+    private MobSpawner spawner;
+    private boolean spawnEnabled = true;
+
+    @Override
+    public void onEnable() {
+        if (!(Bukkit.getPluginManager().getPlugin("MCore") instanceof MCore mCore)) {
+            getLogger().severe("MCore is required for CMobs.");
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        mCore.permissions().register(this, PERMISSION_USE, PERMISSION_ADMIN);
+        mobKey = new NamespacedKey(this, "mob");
+        zoneKey = new NamespacedKey(this, "zone");
+        factory = new MobFactory(this);
+
+        saveDefaultConfig();
+        reloadPlugin();
+
+        CMobsCommand command = new CMobsCommand(this);
+        PluginCommand pluginCommand = getCommand("cmobs");
+        if (pluginCommand != null) {
+            pluginCommand.setExecutor(command);
+            pluginCommand.setTabCompleter(command);
+        }
+        Bukkit.getPluginManager().registerEvents(new MobListener(this), this);
+
+        spawner = new MobSpawner(this);
+        spawner.start();
+    }
+
+    @Override
+    public void onDisable() {
+        if (spawner != null) {
+            spawner.stop();
+            spawner = null;
+        }
+    }
+
+    /**
+     * Reloads config.yml, rebuilds the mob and zone registries and restarts
+     * the spawn task with the new intervals.
+     */
+    public void reloadPlugin() {
+        reloadConfig();
+        messages = new Messages(getConfig());
+        mobs = MobRegistry.load(getConfig(), getLogger());
+        zones = ZoneRegistry.load(getConfig(), mobs, getLogger());
+        spawnEnabled = getConfig().getBoolean("settings.spawn-enabled", true);
+        if (spawner != null) {
+            spawner.start();
+        }
+    }
+
+    public NamespacedKey mobKey() {
+        return mobKey;
+    }
+
+    public NamespacedKey zoneKey() {
+        return zoneKey;
+    }
+
+    public MobRegistry mobs() {
+        return mobs;
+    }
+
+    public ZoneRegistry zones() {
+        return zones;
+    }
+
+    public Messages messages() {
+        return messages;
+    }
+
+    public MobFactory factory() {
+        return factory;
+    }
+
+    public MobSpawner spawner() {
+        return spawner;
+    }
+
+    public boolean spawnEnabled() {
+        return spawnEnabled;
+    }
+}
