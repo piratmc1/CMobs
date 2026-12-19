@@ -165,22 +165,27 @@ public final class CMobsCommand implements CommandExecutor, TabCompleter {
         int removed = 0;
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
-                if (!entity.getPersistentDataContainer().has(
-                        plugin.mobKey(), PersistentDataType.STRING)) {
+                if (!isCustomMob(entity)) {
                     continue;
                 }
-                if (zoneId != null) {
-                    String entityZone = entity.getPersistentDataContainer().get(
-                            plugin.zoneKey(), PersistentDataType.STRING);
-                    if (!zoneId.equals(entityZone)) {
-                        continue;
-                    }
+                if (zoneId != null && !zoneId.equals(entityZoneId(entity))) {
+                    continue;
                 }
                 entity.remove();
                 removed++;
             }
         }
         plugin.messages().send(sender, "killed", "%amount%", String.valueOf(removed));
+    }
+
+    private boolean isCustomMob(Entity entity) {
+        return entity.getPersistentDataContainer().has(
+                plugin.mobKey(), PersistentDataType.STRING);
+    }
+
+    private String entityZoneId(Entity entity) {
+        return entity.getPersistentDataContainer().get(
+                plugin.zoneKey(), PersistentDataType.STRING);
     }
 
     private void reload(CommandSender sender) {

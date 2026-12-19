@@ -91,15 +91,7 @@ public final class ZoneRegistry {
             return null;
         }
 
-        Map<String, Integer> weights = new LinkedHashMap<>();
-        for (String mobId : mobsSection.getKeys(false)) {
-            MobDefinition definition = mobs.get(mobId);
-            if (definition == null) {
-                logger.warning("Zone '" + zoneId + "': unknown mob '" + mobId + "', entry skipped.");
-                continue;
-            }
-            weights.put(definition.id(), Math.max(1, mobsSection.getInt(mobId, 1)));
-        }
+        Map<String, Integer> weights = readMobWeights(mobsSection, zoneId, mobs, logger);
         if (weights.isEmpty()) {
             logger.warning("Zone '" + zoneId + "': no valid mobs are configured, zone skipped.");
             return null;
@@ -129,6 +121,23 @@ public final class ZoneRegistry {
                 Math.max(0.0, section.getDouble(
                         "min-player-distance", DEFAULT_MIN_PLAYER_DISTANCE)),
                 weights);
+    }
+
+    private static Map<String, Integer> readMobWeights(
+            ConfigurationSection mobsSection,
+            String zoneId,
+            MobRegistry mobs,
+            Logger logger) {
+        Map<String, Integer> weights = new LinkedHashMap<>();
+        for (String mobId : mobsSection.getKeys(false)) {
+            MobDefinition definition = mobs.get(mobId);
+            if (definition == null) {
+                logger.warning("Zone '" + zoneId + "': unknown mob '" + mobId + "', entry skipped.");
+                continue;
+            }
+            weights.put(definition.id(), Math.max(1, mobsSection.getInt(mobId, 1)));
+        }
+        return weights;
     }
 
     private static boolean hasCorner(ConfigurationSection section, String corner) {

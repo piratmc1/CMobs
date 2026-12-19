@@ -77,20 +77,28 @@ public record SpawnZone(
                 continue;
             }
 
-            for (int y = maxY; y >= minY; y--) {
-                Block block = world.getBlockAt(x, y, z);
-                if (!block.isPassable() || block.isLiquid()) {
-                    continue;
-                }
-                Block below = world.getBlockAt(x, y - 1, z);
-                if (!below.isSolid() || below.isLiquid()) {
-                    continue;
-                }
-                if (!world.getBlockAt(x, y + 1, z).isPassable()) {
-                    continue;
-                }
-                return new Location(world, x + 0.5, y, z + 0.5);
+            Location location = findSafeLocation(world, x, z);
+            if (location != null) {
+                return location;
             }
+        }
+        return null;
+    }
+
+    private Location findSafeLocation(World world, int x, int z) {
+        for (int y = maxY; y >= minY; y--) {
+            Block block = world.getBlockAt(x, y, z);
+            if (!block.isPassable() || block.isLiquid()) {
+                continue;
+            }
+            Block below = world.getBlockAt(x, y - 1, z);
+            if (!below.isSolid() || below.isLiquid()) {
+                continue;
+            }
+            if (!world.getBlockAt(x, y + 1, z).isPassable()) {
+                continue;
+            }
+            return new Location(world, x + 0.5, y, z + 0.5);
         }
         return null;
     }

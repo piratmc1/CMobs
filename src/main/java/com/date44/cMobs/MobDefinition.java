@@ -41,10 +41,7 @@ public record MobDefinition(
             entity.setHealth(health);
         }
 
-        setAttribute(entity, Attribute.ATTACK_DAMAGE, damage);
-        setAttribute(entity, Attribute.MOVEMENT_SPEED, speed);
-        setAttribute(entity, Attribute.FOLLOW_RANGE, followRange);
-
+        applyAttributes(entity);
         applyIdentity(entity);
     }
 
@@ -62,11 +59,14 @@ public record MobDefinition(
             }
         }
 
+        applyAttributes(entity);
+        applyIdentity(entity);
+    }
+
+    private void applyAttributes(LivingEntity entity) {
         setAttribute(entity, Attribute.ATTACK_DAMAGE, damage);
         setAttribute(entity, Attribute.MOVEMENT_SPEED, speed);
         setAttribute(entity, Attribute.FOLLOW_RANGE, followRange);
-
-        applyIdentity(entity);
     }
 
     private void applyIdentity(LivingEntity entity) {
