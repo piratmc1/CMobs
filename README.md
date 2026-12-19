@@ -131,7 +131,7 @@ zones:
 - `experience` — experience dropped on death.
 - `drops` — replaces the vanilla loot table; each drop supports `material`, `min`, `max`, optional `chance`, `name`, `lore` and `custom-model-data`.
 - `corner1` / `corner2` — opposite cuboid corners with `x`, `y` and `z`.
-- `max-mobs` — maximum number of zone mobs alive at once.
+- `max-mobs` — maximum number of zone mobs alive at once (`0` disables spawning in the zone).
 - `spawn-interval-seconds` — delay between spawn cycles.
 - `spawn-per-cycle` — maximum mobs spawned per cycle.
 - `require-player-nearby` — spawn only while a player is within this distance of the zone (`0` = no player required).
@@ -140,7 +140,7 @@ zones:
 
 ## Storage
 
-CMobs does not create its own database, configuration cache or player data files. Custom mobs are identified through their own persistent data container, so drops, zone limits and statistics keep working after a restart without any external storage. MCore is used only for shared permissions and is required at startup.
+CMobs does not create its own database, configuration cache or player data files. Custom mobs are identified through their own persistent data container, so drops, zone limits and population counts keep working after a restart without any external storage. MCore is used only for shared permissions and is required at startup.
 
 ## Compatibility
 
