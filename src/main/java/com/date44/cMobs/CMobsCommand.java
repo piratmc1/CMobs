@@ -94,7 +94,9 @@ public final class CMobsCommand implements CommandExecutor, TabCompleter {
                     "%mobs%", String.valueOf(alive),
                     "%max%", String.valueOf(zone.maxMobs()),
                     "%interval%", String.valueOf(zone.spawnIntervalSeconds()),
-                    "%enabled%", zone.enabled() ? "yes" : "no");
+                    "%enabled%", plugin.messages().text(
+                            sender,
+                            zone.enabled() ? "yes" : "no"));
         }
     }
 

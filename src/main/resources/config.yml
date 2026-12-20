@@ -1,5 +1,10 @@
 # CMobs configuration.
 #
+# Player messages are loaded from the shared MCore language files
+# (plugins/MCore/lang/<code>.yml). Optional per-plugin overrides can still be
+# added under a "messages" section; values there take precedence over the
+# shared translations.
+#
 # CMobs spawns fully configurable custom mobs and keeps them inside
 # configurable spawn zones. The plugin does not create its own database and
 # does not store any extra player data: every custom mob is tagged through its
@@ -222,23 +227,3 @@ zones:
       sand_zombie: 3
       spider: 2
       witch: 1
-
-messages:
-  prefix: "&7>>>>> &r"
-  no-permission: "&cYou do not have permission to do that."
-  player-only: "&cOnly players can use this command."
-  usage: "&7Usage: &f/cmobs <list|zones|spawn|kill|reload>"
-  unknown-mob: "&cUnknown mob: &f%mob%"
-  unknown-zone: "&cUnknown zone: &f%zone%"
-  unknown-world: "&cUnknown world: &f%world%"
-  invalid-coordinates: "&cCoordinates must be numbers."
-  mob-list-header: "&7Custom mobs:"
-  mob-list-entry: "&8- &f%mob% &7(%id%) &8| &7health: &f%health% &8| &7damage: &f%damage% &8| &7speed: &f%speed% &8| &7range: &f%range% &8| &7exp: &f%experience%"
-  mob-list-empty: "&7No custom mobs are defined."
-  zone-list-header: "&7Spawn zones:"
-  zone-list-entry: "&8- &f%zone% &7(%world%) &8| &7mobs: &f%mobs%&7/&f%max% &8| &7interval: &f%interval%&7s &8| &7enabled: &f%enabled%"
-  zone-list-empty: "&7No spawn zones are defined."
-  spawned: "&aMob &f%mob% &aspawned at &f%location%&a."
-  spawn-failed: "&cCould not spawn mob &f%mob%&c."
-  killed: "&aRemoved &f%amount% &acustom mob(s)."
-  reloaded: "&aConfiguration reloaded."

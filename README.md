@@ -14,7 +14,8 @@ Server administrators can define their own mobs with custom health, damage, spee
 - **Natural Spawn Control** — Optionally block vanilla natural mob spawning per world with configurable spawn reasons and entity exceptions.
 - **Persistent Custom Mobs** — Spawned mobs do not despawn and keep their drops and stats after a restart.
 - **Live Reload** — Reload mobs and zones with `/cmobs reload`.
-- **Shared Infrastructure** — CMobs requires MCore for permissions and does not create its own database or download extra libraries.
+- **Localized Messages** — Command responses follow each player's language chosen with `/language` and come from the shared MCore language files (`plugins/MCore/lang/<code>.yml`, section `cmobs`).
+- **Shared Infrastructure** — CMobs requires MCore for permissions and localization, and does not create its own database or download extra libraries.
 
 ## Requirements
 
@@ -138,9 +139,11 @@ zones:
 - `min-player-distance` — do not spawn closer than this to a player.
 - `mobs` — mob id to spawn weight map.
 
+Player-facing messages are loaded from the shared MCore language files (`plugins/MCore/lang/<code>.yml`, section `cmobs`); optional per-plugin overrides can still be added under a `messages` section in `config.yml`. Players choose their language with `/language`.
+
 ## Storage
 
-CMobs does not create its own database, configuration cache or player data files. Custom mobs are identified through their own persistent data container, so drops, zone limits and population counts keep working after a restart without any external storage. MCore is used only for shared permissions and is required at startup.
+CMobs does not create its own database, configuration cache or player data files. Custom mobs are identified through their own persistent data container, so drops, zone limits and population counts keep working after a restart without any external storage. MCore is used for shared permissions and localization and is required at startup.
 
 ## Compatibility
 

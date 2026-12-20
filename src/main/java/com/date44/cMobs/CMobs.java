@@ -1,6 +1,7 @@
 package com.date44.cMobs;
 
 import com.date44.mCore.MCore;
+import com.date44.mCore.PluginMessages;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.PluginCommand;
@@ -16,11 +17,12 @@ public final class CMobs extends JavaPlugin {
     public static final String PERMISSION_USE = "cmobs.use";
     public static final String PERMISSION_ADMIN = "cmobs.admin";
 
+    private MCore core;
     private NamespacedKey mobKey;
     private NamespacedKey zoneKey;
     private MobRegistry mobs;
     private ZoneRegistry zones;
-    private Messages messages;
+    private PluginMessages messages;
     private MobFactory factory;
     private MobSpawner spawner;
     private NaturalSpawnBlocker naturalSpawnBlocker;
@@ -35,6 +37,7 @@ public final class CMobs extends JavaPlugin {
         }
 
         mCore.permissions().register(this, PERMISSION_USE, PERMISSION_ADMIN);
+        core = mCore;
         mobKey = new NamespacedKey(this, "mob");
         zoneKey = new NamespacedKey(this, "zone");
         factory = new MobFactory(this);
@@ -70,7 +73,7 @@ public final class CMobs extends JavaPlugin {
      */
     public void reloadPlugin() {
         reloadConfig();
-        messages = new Messages(getConfig());
+        messages = core.localization().forPlugin("cmobs", getConfig());
         mobs = MobRegistry.load(getConfig(), getLogger());
         zones = ZoneRegistry.load(getConfig(), mobs, getLogger());
         spawnEnabled = getConfig().getBoolean("settings.spawn-enabled", true);
@@ -96,7 +99,7 @@ public final class CMobs extends JavaPlugin {
         return zones;
     }
 
-    public Messages messages() {
+    public PluginMessages messages() {
         return messages;
     }
 
