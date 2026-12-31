@@ -116,6 +116,7 @@ public final class NaturalSpawnBlocker implements Listener {
     public void onCreatureSpawn(CreatureSpawnEvent event) {
         if (enabled && isBlocked(event)) {
             event.setCancelled(true);
+            plugin.count("natural_spawn.blocked");
         }
     }
 

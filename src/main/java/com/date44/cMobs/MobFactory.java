@@ -28,6 +28,7 @@ public final class MobFactory {
      */
     public LivingEntity spawn(MobDefinition definition, Location location, SpawnZone zone) {
         if (location == null || location.getWorld() == null) {
+            plugin.count("mobs.spawn_failed");
             return null;
         }
 
@@ -37,6 +38,7 @@ public final class MobFactory {
             if (entity != null) {
                 entity.remove();
             }
+            plugin.count("mobs.spawn_failed");
             return null;
         }
 
@@ -46,6 +48,8 @@ public final class MobFactory {
         if (zone != null) {
             data.set(plugin.zoneKey(), PersistentDataType.STRING, zone.id());
         }
+        plugin.count("mobs.spawned");
+        plugin.count("mobs.spawned." + definition.id());
         return living;
     }
 }

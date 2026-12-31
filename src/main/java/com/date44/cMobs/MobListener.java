@@ -28,6 +28,8 @@ public final class MobListener implements Listener {
         if (definition == null) {
             return;
         }
+        plugin.count("mobs.killed");
+        plugin.count("mobs.killed." + definition.id());
 
         event.getDrops().clear();
         Random random = ThreadLocalRandom.current();

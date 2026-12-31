@@ -65,6 +65,9 @@ public final class CMobs extends JavaPlugin {
             spawner.stop();
             spawner = null;
         }
+        if (core != null) {
+            core.metrics().clear(this);
+        }
     }
 
     /**
@@ -78,8 +81,40 @@ public final class CMobs extends JavaPlugin {
         zones = ZoneRegistry.load(getConfig(), mobs, getLogger());
         spawnEnabled = getConfig().getBoolean("settings.spawn-enabled", true);
         naturalSpawnBlocker.load(getConfig(), getLogger());
+        registerMetricsGauges();
         if (spawner != null) {
             spawner.start();
+        }
+    }
+
+    private void registerMetricsGauges() {
+        core.metrics().clearGauges(this);
+        core.metrics().registerGauge(
+                this,
+                "mobs.definitions",
+                () -> mobs == null ? 0 : mobs.all().size());
+        core.metrics().registerGauge(
+                this,
+                "zones",
+                () -> zones == null ? 0 : zones.all().size());
+        core.metrics().registerGauge(
+                this,
+                "zones.enabled",
+                () -> zones == null
+                        ? 0
+                        : zones.all().stream().filter(SpawnZone::enabled).count());
+        core.metrics().registerGauge(this, "spawn_enabled", () -> spawnEnabled ? 1 : 0);
+    }
+
+    void count(String metric) {
+        if (core != null) {
+            core.metrics().increment(this, metric);
+        }
+    }
+
+    void count(String metric, long delta) {
+        if (core != null && delta != 0) {
+            core.metrics().add(this, metric, delta);
         }
     }
 

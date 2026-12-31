@@ -16,6 +16,7 @@ Server administrators can define their own mobs with custom health, damage, spee
 - **Live Reload** — Reload mobs, zones, settings and spawn cycle intervals with `/cmobs reload`.
 - **Localized Messages** — Command responses follow each player's language chosen with `/language` and come from the shared MCore language files (`plugins/MCore/lang/<code>.yml`, section `cmobs`).
 - **Shared Infrastructure** — CMobs requires MCore for permissions and localization, and does not create its own database or download extra libraries.
+- **Metrics** — Reports counters (`mobs.spawned`, `mobs.spawned.<id>`, `mobs.killed`, `mobs.spawn_failed`, `natural_spawn.blocked`) and gauges (`mobs.definitions`, `zones`, `zones.enabled`, `spawn_enabled`) to MCore's metrics endpoint (`GET /metrics`).
 
 ## Requirements
 
